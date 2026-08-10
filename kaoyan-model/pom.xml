@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.situ</groupId>
+        <artifactId>kaoyan-max</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>kaoyan-model</artifactId>
+    <name>kaoyan-model</name>
+    <description>实体类、DTO、VO</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.situ</groupId>
+            <artifactId>kaoyan-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct</artifactId>
+        </dependency>
+    </dependencies>
+</project>

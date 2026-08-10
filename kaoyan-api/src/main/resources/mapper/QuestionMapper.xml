@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.situ.kaoyanmax.api.mapper.QuestionMapper">
+
+    <resultMap id="questionMap" type="com.situ.kaoyanmax.model.entity.Question">
+        <id property="id" column="id"/>
+        <result property="subjectId" column="subject_id"/>
+        <result property="chapterId" column="chapter_id"/>
+        <result property="type" column="type"/>
+        <result property="difficulty" column="difficulty"/>
+        <result property="content" column="content"/>
+        <result property="analysis" column="analysis"/>
+        <result property="answer" column="answer"/>
+        <result property="year" column="year"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="baseColumns">
+        id, subject_id, chapter_id, type, difficulty, content, analysis, answer, year,
+        create_time, update_time
+    </sql>
+
+    <!-- 随机抽取题目（按科目/章节可选过滤） -->
+    <select id="selectRandom" resultMap="questionMap">
+        SELECT <include refid="baseColumns"/>
+        FROM tb_question
+        WHERE deleted = 0
+        <if test="subjectId != null">
+            AND subject_id = #{subjectId}
+        </if>
+        <if test="chapterId != null">
+            AND chapter_id = #{chapterId}
+        </if>
+        ORDER BY RAND()
+        LIMIT #{n}
+    </select>
+
+    <!-- 按科目统计某用户答题正确率 -->
+    <select id="selectSubjectStats" resultType="java.util.Map">
+        SELECT q.subject_id      AS subjectId,
+               COUNT(r.id)       AS total,
+               SUM(CASE WHEN r.is_correct = 1 THEN 1 ELSE 0 END) AS correct
+        FROM tb_answer_record r
+        LEFT JOIN tb_question q ON q.id = r.question_id
+        WHERE r.user_id = #{userId}
+        GROUP BY q.subject_id
+    </select>
+
+</mapper>
